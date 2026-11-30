@@ -3,8 +3,7 @@ name: ci
 # PR마다 타입, 린트, 테스트, 빌드, 배포 형태를 검사한다.
 # develop, main ruleset의 필수 검사는 아래 job 이름 ci로 지정한다. job 이름을 바꾸면 ruleset도 함께 바꾼다.
 #
-# GITHUB_TOKEN이 만든 PR(Version Packages PR, develop -> main 승격 PR)에서는 이 워크플로가 자동으로 돌지 않는다.
-# 머지 직전에 사람이 PR을 닫았다가 다시 열면(reopened) 돈다.
+# Version Packages PR과 develop -> main 승격 PR은 finditem-core-bot 앱 토큰으로 만들어서 이 워크플로가 자동으로 돈다.
 on:
   pull_request:
 

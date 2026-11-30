@@ -19,12 +19,24 @@ jobs:
   version-pr:
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
+    # PR과 push는 아래 앱 토큰으로 하므로 GITHUB_TOKEN에는 읽기만 준다.
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
-      # changesets/action이 버전 커밋을 push해야 하므로 이 job만 자격 증명을 남긴다.
+      # GITHUB_TOKEN으로 만든 PR과 push는 다른 워크플로를 실행하지 않아 Version Packages PR에서 ci가 돌지 않는다.
+      # FI-FE-CORE에만 설치된 finditem-core-bot 앱 토큰을 쓰면 PR이 열리거나 갱신될 때 ci가 자동으로 돈다.
+      - name: finditem-core-bot 토큰 만들기
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.CORE_BOT_APP_ID }}
+          private-key: ${{ secrets.CORE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      # changesets/action이 버전 커밋을 push해야 하므로 이 job만 자격 증명(앱 토큰)을 남긴다.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: lts/*
@@ -34,7 +46,7 @@ jobs:
         with:
           pr-title: "chore(release): version packages"
           commit-message: "chore(release): version packages"
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token }}
 
   # 빌드는 읽기 권한만 가진 이 job에서만 한다. 의존성 설치 스크립트도 여기서만 실행된다.
   build:
