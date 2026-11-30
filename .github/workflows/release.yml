@@ -51,8 +51,21 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: lts/*
+          # ci.yml과 같은 npm 캐시를 쓴다. 쓰기 권한이 없는 job이고, npm ci가 lock의 integrity로 내용을 검증한다.
+          cache: npm
       - run: npm ci
-      - run: npm audit signatures
+      # 레지스트리가 서명 정보 대신 잘못된 응답을 주는 일시적 오류가 있어 세 번까지 다시 시도한다.
+      # 서명이 실제로 맞지 않으면 세 번 모두 실패하므로 검사는 약해지지 않는다.
+      - name: 의존성 레지스트리 서명 확인
+        run: |
+          for attempt in 1 2 3; do
+            if npm audit signatures; then
+              exit 0
+            fi
+            echo "서명 확인 실패(${attempt}/3). 잠시 뒤 다시 시도합니다."
+            sleep $((attempt * 10))
+          done
+          exit 1
       - name: 올릴 버전이 있는지 확인 (develop만)
         id: status
         if: github.ref == 'refs/heads/develop'
