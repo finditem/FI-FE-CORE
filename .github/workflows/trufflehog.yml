@@ -35,7 +35,7 @@ jobs:
       # 액션은 커밋 SHA로, 스캐너 이미지는 version 입력으로 고정한다.
       # Dependabot은 액션만 올리므로 액션을 올릴 때 version도 함께 맞춘다.
       - name: Secret scan
-        uses: trufflesecurity/trufflehog@d232362a64a09a9e7d58267b8f5acef00ae90e23 # v3.100.0
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
         with:
           version: 3.99.2
           extra_args: --results=verified
