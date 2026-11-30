@@ -64,7 +64,7 @@ src/
 - 코드를 바꾸는 PR에는 `npx changeset`으로 만든 변경 기록을 넣는다. 버전 올림 종류(patch, minor, major)를 고른다.
 - 배포할 변경이 없는 PR(문서, CI, 설정)에는 `npx changeset --empty`로 빈 기록을 넣는다. CI가 changeset 없는 PR을 막는다.
 - 정식 배포 순서는 "Version Packages" PR 머지 → develop → main 승격 PR 머지 → `release` environment 승인이다. 순서를 바꾸면 main 버전이 이미 배포된 버전과 같아 아무것도 배포되지 않는다.
-- `GITHUB_TOKEN`이 만든 PR(Version Packages, 승격)에서는 CI가 자동으로 돌지 않는다. 머지 직전에 PR을 닫았다가 다시 열어 검사를 돌린다.
+- Version Packages PR과 승격 PR은 FI-FE-CORE에만 설치된 GitHub App `finditem-core-bot`의 토큰(`CORE_BOT_APP_ID`, `CORE_BOT_PRIVATE_KEY`)으로 만든다. `GITHUB_TOKEN`으로 만들면 CI가 돌지 않기 때문이다. 이 앱은 다른 리포에 설치하지 않고, `finditem-bot`을 CORE에 설치하지 않는다(FI-FE 쓰기 권한자가 CORE에 쓸 수 있게 되므로).
 
 ## 검증 커맨드
 

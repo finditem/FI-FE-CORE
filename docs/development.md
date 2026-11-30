@@ -71,8 +71,9 @@ npx yalc remove @finditem/core
 
 1. 코드를 바꾸는 PR에 `npx changeset`으로 변경 기록을 넣습니다.
 2. develop에 머지되면 canary 버전(예: `0.1.0-canary-20261201093000-<커밋>`)이 `canary` 태그로 배포됩니다. 앱 develop은 이 버전을 정확한 버전으로 설치해 확인합니다.
-3. "Version Packages" PR을 머지하면 쌓인 변경 기록으로 버전이 올라갑니다.
-4. develop → main 승격 PR을 머지하고 `release` environment에서 승인하면 정식 버전(`latest`)이 배포됩니다.
-5. 앱은 release로 올리기 전에 canary를 정식 버전으로 바꿉니다.
+3. "Version Packages" PR을 머지하면 쌓인 변경 기록으로 버전이 올라갑니다. 평소에는 열어 두고, 정식 배포할 때만 머지합니다.
+4. 그다음 develop → main 승격 PR을 머지하고 `release` environment에서 승인하면 정식 버전(`latest`)이 배포됩니다. 반드시 Version Packages PR을 먼저 머지합니다. 순서를 바꾸면 버전이 그대로라 아무것도 배포되지 않습니다.
+
+두 PR은 `finditem-core-bot` 앱이 만들고 갱신하므로, 열리거나 바뀔 때 `ci`가 자동으로 돕니다. 5. 앱은 release로 올리기 전에 canary를 정식 버전으로 바꿉니다.
 
 배포는 GitHub Actions만 하고, npm trusted publishing으로 저장해 둔 토큰 없이 배포합니다. 개인 PC에서 `npm publish`를 하지 않습니다.
