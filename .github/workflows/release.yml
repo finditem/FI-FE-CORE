@@ -1,0 +1,129 @@
+name: release
+
+# develop push: "Version Packages" PR을 만들거나 갱신하고, 올릴 버전이 있으면 canary를 배포한다.
+# main push: package.json 버전을 정식(latest)으로 배포한다. 그 버전이 npm에 이미 있으면 아무것도 배포하지 않는다.
+#
+# 배포는 npm trusted publishing(OIDC)으로 한다. npmjs.com 패키지 설정의 trusted publisher가
+# 이 파일 이름(release.yml)을 가리키므로, 파일 이름을 바꾸면 trusted publisher도 함께 바꾼다.
+on:
+  push:
+    branches: [develop, main]
+
+# 워크플로 전체에는 권한을 주지 않고 job마다 필요한 것만 준다.
+permissions: {}
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  # develop: 쌓인 changeset으로 "Version Packages" PR을 만들거나 갱신한다.
+  version-pr:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # changesets/action이 버전 커밋을 push해야 하므로 이 job만 자격 증명을 남긴다.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/*
+      # 쓰기 권한이 있는 job이라 의존성 설치 스크립트를 막는다.
+      - run: npm ci --ignore-scripts
+      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          pr-title: "chore(release): version packages"
+          commit-message: "chore(release): version packages"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+  # 빌드는 읽기 권한만 가진 이 job에서만 한다. 의존성 설치 스크립트도 여기서만 실행된다.
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      count: ${{ steps.status.outputs.count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npm audit signatures
+      - name: 올릴 버전이 있는지 확인 (develop만)
+        id: status
+        if: github.ref == 'refs/heads/develop'
+        run: |
+          npx changeset status --output=status.json
+          echo "count=$(jq '.releases | length' status.json)" >> "$GITHUB_OUTPUT"
+      - run: npm run build
+      # 배포될 파일 목록을 로그에 남긴다.
+      - run: npm pack --dry-run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dist
+          path: dist
+
+  # develop: 실제로 올릴 버전이 있을 때만 canary를 배포한다. 빈 changeset만 있으면 건너뛴다.
+  canary:
+    needs: build
+    if: github.ref == 'refs/heads/develop' && needs.build.outputs.count != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm trusted publishing(OIDC). 저장해 둔 토큰 없이 배포한다.
+      id-token: write
+    env:
+      # npm publish가 package.json의 prepare(husky) 같은 스크립트를 실행하지 않게 한다.
+      NPM_CONFIG_IGNORE_SCRIPTS: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          # trusted publishing에는 npm 11.5.1 이상이 필요하다.
+          node-version: lts/*
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: dist
+          path: dist
+      - run: npx changeset version --snapshot canary
+      - run: npx changeset publish --tag canary --no-git-tag
+
+  # main: 정식 배포. package.json의 버전이 npm에 없을 때만 실제로 올라간다.
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # main만 허용하고 김준열이 승인해야 실행된다.
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NPM_CONFIG_IGNORE_SCRIPTS: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/*
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: dist
+          path: dist
+      - run: npx changeset publish --no-git-tag
+        env:
+          # 첫 배포에만 environment secret NPM_TOKEN으로 임시 토큰을 넣는다.
+          # trusted publisher를 연결하고 secret을 지우면 빈 값이 되고, npm은 OIDC로 배포한다.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

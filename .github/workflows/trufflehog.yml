@@ -1,0 +1,41 @@
+name: Secret Scan
+
+# 커밋에 섞여 들어간 자격 증명(API 키, 토큰, 개인 키)을 찾는다. FI-FE의 trufflehog.yml을 바탕으로 한다.
+# PR에서는 그 PR이 더한 커밋만 보고, 매주 한 번 저장소 이력 전체를 다시 훑는다.
+# 이 저장소와 패키지는 공개라서 한 번 섞여 나간 키는 회수할 수 없다.
+#
+# 판정은 --results=verified로 한다. 공급자 API로 실제 살아 있음이 확인된 자격 증명만 실패로 처리한다.
+#
+# 주간 스캔과 수동 실행은 기본 브랜치(develop)에 이 파일이 있어야 동작한다(GitHub 규칙).
+on:
+  pull_request:
+    branches: [develop, main]
+  schedule:
+    - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # 액션이 base/head SHA를 비교하고 전체 스캔은 이력 전체를 읽으므로 전체 이력이 필요하다.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # 액션은 커밋 SHA로, 스캐너 이미지는 version 입력으로 고정한다.
+      # Dependabot은 액션만 올리므로 액션을 올릴 때 version도 함께 맞춘다.
+      - name: Secret scan
+        uses: trufflesecurity/trufflehog@d232362a64a09a9e7d58267b8f5acef00ae90e23 # v3.100.0
+        with:
+          version: 3.99.2
+          extra_args: --results=verified

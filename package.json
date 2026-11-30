@@ -1,0 +1,126 @@
+{
+  "name": "@finditem/core",
+  "version": "0.0.1",
+  "description": "찾길 프론트엔드 공유 패키지",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/finditem/FI-FE-CORE.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "exports": {
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "default": "./dist/utils/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./store": {
+      "types": "./dist/store/index.d.ts",
+      "import": "./dist/store/index.js",
+      "default": "./dist/store/index.js"
+    },
+    "./api": {
+      "types": "./dist/api/index.d.ts",
+      "import": "./dist/api/index.js",
+      "default": "./dist/api/index.js"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.js",
+      "default": "./dist/next/index.js"
+    },
+    "./mocks": {
+      "types": "./dist/mocks/index.d.ts",
+      "import": "./dist/mocks/index.js",
+      "default": "./dist/mocks/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "build:watch": "vite build --watch",
+    "yalc:watch": "chokidar \"dist/**/*.js\" --debounce 500 -c \"yalc push\"",
+    "dev:yalc": "run-p build:watch yalc:watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "jest --passWithNoTests",
+    "check:pack": "publint",
+    "changeset": "changeset",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@stomp/stompjs": "^7.5.0",
+    "axios": "^1.21.1",
+    "clsx": "^2.1.1",
+    "es-toolkit": "^1.53.2",
+    "react-intersection-observer": "^10.0.2",
+    "server-only": "^0.0.1"
+  },
+  "peerDependencies": {
+    "@sentry/nextjs": "*",
+    "@tanstack/react-query": "^5",
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19",
+    "zustand": "^5"
+  },
+  "peerDependenciesMeta": {
+    "@sentry/nextjs": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@babel/core": "8.1.4",
+    "@changesets/cli": "3.1.0",
+    "@commitlint/cli": "^20.3.1",
+    "@commitlint/config-conventional": "^20.3.1",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@tanstack/react-query": "^5.107.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "chokidar-cli": "3.0.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-import-x": "^4.18.1",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "lint-staged": "^16.1.5",
+    "next": "^15.5.29",
+    "npm-run-all2": "9.1.0",
+    "prettier": "^3.10.1",
+    "publint": "0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-jest": "^29.4.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vite-plugin-dts": "5.1.2",
+    "yalc": "1.0.0-pre.53",
+    "zustand": "^5.1.0"
+  },
+  "lint-staged": {
+    "*.{js,cjs,mjs,ts,tsx,json,md,yml}": [
+      "prettier --write"
+    ]
+  }
+}
