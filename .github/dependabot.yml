@@ -1,25 +1,41 @@
 version: 2
 updates:
-  # 새 버전이 나와도 7일 기다렸다가 올린다. 오염된 버전이 배포 직후 들어오는 것을 줄인다.
+  # 한 달에 한 번, 새 버전이 나와도 7일 기다렸다가 올린다. 오염된 버전이 배포 직후 들어오는 것을 줄인다.
   # 빌드 플러그인은 package.json에 정확한 버전으로 고정되어 있다. Dependabot PR은 lock diff
   # (새로 들어온 패키지와 resolved 주소)를 확인한 뒤에만 머지한다.
   - package-ecosystem: "npm"
     directory: "/"
     target-branch: "develop"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    ignore:
+      # 앱이 설치하는 peer 라이브러리다. CORE의 devDependencies에 있는 것은 테스트와 타입 검사용 복사본이라,
+      # 버전은 FI-FE가 정하고 FI-FE가 올릴 때 사람이 맞춘다. 메이저가 바뀌면 peer 범위를 먼저 넓혀 배포한다.
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+      - dependency-name: "next"
+      - dependency-name: "@tanstack/react-query"
+      - dependency-name: "zustand"
+      # 메이저 업데이트는 바뀌는 것이 많아 사람이 확인하면서 직접 올린다.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
-      minor-and-patch:
-        update-types: ["minor", "patch"]
+      npm-minor-and-patch:
+        patterns: ["*"]
 
   # 워크플로의 외부 action은 커밋 SHA로 고정되어 있다. Dependabot이 SHA와 버전 주석을 함께 올린다.
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "develop"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
