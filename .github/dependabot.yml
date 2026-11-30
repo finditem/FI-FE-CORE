@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # 새 버전이 나와도 7일 기다렸다가 올린다. 오염된 버전이 배포 직후 들어오는 것을 줄인다.
+  # 빌드 플러그인은 package.json에 정확한 버전으로 고정되어 있다. Dependabot PR은 lock diff
+  # (새로 들어온 패키지와 resolved 주소)를 확인한 뒤에만 머지한다.
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # 워크플로의 외부 action은 커밋 SHA로 고정되어 있다. Dependabot이 SHA와 버전 주석을 함께 올린다.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
