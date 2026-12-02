@@ -1,6 +1,6 @@
 {
   "name": "@finditem/core",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "찾길 프론트엔드 공유 패키지",
   "license": "UNLICENSED",
   "type": "module",
