@@ -4,6 +4,19 @@
 
 패키지는 npmjs.com에 **공개**로 배포한다. 이 리포도 공개다. 그래서 한 번 배포한 코드는 회수할 수 없다고 보고 작업한다.
 
+## 먼저 읽을 문서
+
+작업을 시작하기 전에 아래 문서에서 해당하는 부분을 읽는다. 이 파일에는 핵심 규칙만 있다.
+
+| 문서                                         | 내용                                                                                                          | 언제                           |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| [`docs/guide.md`](docs/guide.md)             | 용어, core와 앱 중 어디서 고칠지, 상황별 절차(추가, 수정, 출시, 급한 수정), 앱에서 core 버전 올리기, FAQ      | 모든 작업 전                   |
+| [`docs/code-guide.md`](docs/code-guide.md)   | 서랍 고르기, 폴더 구조, core에서 하지 않는 것, API 훅 규칙, 설정 값, 테스트, 사용법 변경 절차, 변경 기록 종류 | 코드를 추가하거나 고칠 때      |
+| [`docs/development.md`](docs/development.md) | 개발 환경, 로컬 연결(yalc), 배포 흐름                                                                         | 앱과 함께 확인하거나 배포할 때 |
+| [`docs/tsdoc-guide.md`](docs/tsdoc-guide.md) | 주석 태그와 유형별 템플릿                                                                                     | export하는 함수와 훅을 쓸 때   |
+
+스킬도 있다. PR을 만들 때는 `create-pr`, FI-FE의 코드를 core로 옮길 때는 `move-from-fe`를 실행한다.
+
 ## 스택
 
 - TypeScript 5, React 19(peer), React Compiler(빌드 시 Babel 프리셋으로 적용)
@@ -64,7 +77,7 @@ src/
 - 코드를 바꾸는 PR에는 `npx changeset`으로 만든 변경 기록을 넣는다. 버전 올림 종류(patch, minor, major)를 고른다.
 - 배포할 변경이 없는 PR(문서, CI, 설정)에는 `npx changeset --empty`로 빈 기록을 넣는다. CI가 changeset 없는 PR을 막는다.
 - 정식 배포 순서는 "Version Packages" PR 머지 → develop → main 승격 PR 머지 → `release` environment 승인이다. 순서를 바꾸면 main 버전이 이미 배포된 버전과 같아 아무것도 배포되지 않는다.
-- `GITHUB_TOKEN`이 만든 PR(Version Packages, 승격)에서는 CI가 자동으로 돌지 않는다. 머지 직전에 PR을 닫았다가 다시 열어 검사를 돌린다.
+- Version Packages PR과 승격 PR은 FI-FE-CORE에만 설치된 GitHub App `finditem-core-bot`의 토큰(`CORE_BOT_APP_ID`, `CORE_BOT_PRIVATE_KEY`)으로 만든다. `GITHUB_TOKEN`으로 만들면 CI가 돌지 않기 때문이다. 이 앱은 다른 리포에 설치하지 않고, `finditem-bot`을 CORE에 설치하지 않는다(FI-FE 쓰기 권한자가 CORE에 쓸 수 있게 되므로).
 
 ## 검증 커맨드
 
@@ -88,7 +101,7 @@ src/
 
 ## 코드 컨벤션
 
-- 주석(TSDoc): FI-FE의 [`docs/tsdoc-guide.md`](https://github.com/finditem/FI-FE/blob/develop/docs/tsdoc-guide.md)를 따른다. 핵심 규칙은 다음과 같다.
+- 주석(TSDoc): [`docs/tsdoc-guide.md`](docs/tsdoc-guide.md)를 따른다(FI-FE와 같은 가이드). export하는 함수와 훅에는 반드시 쓴다. 핵심 규칙은 다음과 같다.
   - 타입으로 알 수 있는 정보는 주석에 중복해 적지 않는다.
   - "무엇을 하는지"를 넘어 "어떻게 쓰는지"와 "주의할 점"에 집중한다.
   - `[요약/상세]` → `[인터페이스/파라미터]` → `[예시]` 3단 구조로 쓴다. 매개변수가 없으면 2단으로 줄인다.
@@ -102,4 +115,5 @@ src/
 1. 기존 코드 패턴과 서랍 구조를 따른다. 새 서랍이나 새 디렉토리 규칙을 임의로 만들지 않는다.
 2. 로컬 `git commit`은 자율적으로 할 수 있다. 이번 응답에서 직접 건드린 파일만 `git add`한다(`git add -A`, `git add .` 금지). 커밋 직전 `git status`로 staging 대상을 확인한다.
 3. `git push`, PR 생성, 배포 승인 등 원격에 영향을 주는 작업은 사용자가 명시적으로 요청하기 전에는 하지 않는다. force-push는 하지 않는다.
-4. 이 리포는 `junye0l` 계정으로 작업한다. `gh`는 `GH_TOKEN=$(gh auth token -u junye0l)`로 실행한다.
+4. 커밋, push, PR은 작업자 본인의 GitHub 계정으로 한다. `gh auth status`로 활성 계정이 맞는지 먼저 확인하고, 여러 계정이 있으면 `GH_TOKEN=$(gh auth token -u <계정>) gh ...`처럼 계정을 지정해 실행한다.
+5. core PR의 머지와 정식 배포 승인은 김준열이 한다. 에이전트는 머지하거나 승인하지 않는다.
