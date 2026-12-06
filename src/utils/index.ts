@@ -1,3 +1,13 @@
 export { formatCappedNumber } from "./formatCappedNumber/formatCappedNumber";
 export { formatViewCount } from "./formatViewCount/formatViewCount";
+export { formatYmd } from "./formatYmd/formatYmd";
+export { formatYmdLabel } from "./formatYmdLabel/formatYmdLabel";
+export { getDistanceMeters } from "./getDistanceMeters/getDistanceMeters";
+export { normalizeEnumValue } from "./normalizeEnumValue/normalizeEnumValue";
 export { parseNumber } from "./parseNumber/parseNumber";
+export { parseYmd } from "./parseYmd/parseYmd";
+export { retryBackoffController } from "./retryBackoffController/retryBackoffController";
+export type {
+  RetryBackoffControllerOptions,
+  RetryScheduleOptions,
+} from "./retryBackoffController/retryBackoffController";
