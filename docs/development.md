@@ -67,6 +67,13 @@ npx yalc add @finditem/core
 npx yalc remove @finditem/core
 ```
 
+yalc로 연결한 상태에서는 `node_modules/@finditem/core`가 `.yalc` 폴더를 가리키는 링크라서, 앱의 Jest가 core 파일을 변환하지 못해 테스트가 실패할 수 있습니다. 이때는 링크를 복사본으로 바꾸면 npm으로 설치한 경우와 같아져 테스트가 돕니다.
+
+```bash
+# 앱 리포에서: Jest를 돌리기 전에
+rm -rf node_modules/@finditem/core && cp -R .yalc/@finditem/core node_modules/@finditem/core
+```
+
 앱 `package.json`에 `"file:.yalc`가 남은 채로 올리면 앱 CI가 막습니다. PR은 core와 앱에 따로 올리고 본문에 서로의 링크를 적은 뒤, core PR을 먼저 머지합니다([`guide.md`](guide.md) 3-3절).
 
 ## 배포 흐름
