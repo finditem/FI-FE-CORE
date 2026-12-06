@@ -67,7 +67,7 @@ npx yalc add @finditem/core
 npx yalc remove @finditem/core
 ```
 
-앱 `package.json`에 `"file:.yalc`가 남은 채로 올리면 앱 CI가 막습니다. PR은 앱 리포의 `npm run pr:both`로 두 리포에 함께 올리고, core PR을 먼저 머지합니다.
+앱 `package.json`에 `"file:.yalc`가 남은 채로 올리면 앱 CI가 막습니다. PR은 core와 앱에 따로 올리고 본문에 서로의 링크를 적은 뒤, core PR을 먼저 머지합니다([`guide.md`](guide.md) 3-3절).
 
 ## 배포 흐름
 
