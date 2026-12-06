@@ -74,6 +74,8 @@ yalc로 연결한 상태에서는 `node_modules/@finditem/core`가 `.yalc` 폴�
 rm -rf node_modules/@finditem/core && cp -R .yalc/@finditem/core node_modules/@finditem/core
 ```
 
+`npm install`이나 `yalc update`를 다시 하면 링크로 돌아가므로, 그 뒤에는 복사를 다시 합니다.
+
 앱 `package.json`에 `"file:.yalc`가 남은 채로 올리면 앱 CI가 막습니다. PR은 core와 앱에 따로 올리고 본문에 서로의 링크를 적은 뒤, core PR을 먼저 머지합니다([`guide.md`](guide.md) 3-3절).
 
 ## 배포 흐름
