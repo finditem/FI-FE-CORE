@@ -38,6 +38,7 @@ export { USERS_ME_QUERY_KEY } from "./_base/auth/_constants/USER_QUERY_KEYS";
 
 export type { GetUsersMeResponse, UsersMeType } from "./user/types/UserMeType";
 export type { UserType } from "./user/types/UserType";
+export type { PreferredLanguage } from "./user/types/PreferredLanguageType";
 
 export { usePostInquiry } from "./inquiry/api/usePostInquiry";
 export { useGetUserInquiries } from "./inquiry/api/useGetUserInquiries";
@@ -61,6 +62,63 @@ export type {
   InquiryTargetType,
   InquiryType,
 } from "./inquiry/types/InquiryType";
+
+export { useGetPosts } from "./post/api/useGetPosts";
+export { useGetDetailPost } from "./post/api/useGetDetailPost";
+export { useGetMetaData } from "./post/api/useGetMetaData";
+export { useGetPostTranslation } from "./post/api/useGetPostTranslation";
+export { useGetSearchKeyword } from "./post/api/useGetSearchKeyword";
+export { useGetSimilar } from "./post/api/useGetSimilar";
+export { usePostPosts } from "./post/api/usePostPosts";
+export { usePutPost } from "./post/api/usePutPost";
+export { usePutPostStatus } from "./post/api/usePutPostStatus";
+export { useDeleteDetailPost } from "./post/api/useDeleteDetailPost";
+export { usePostFavorites } from "./post/api/usePostFavorites";
+export { useDeletePostFavorites } from "./post/api/useDeleteFavorites";
+export type { CategoryType, PostType, ItemStatus } from "./post/types/ItemType";
+export type { MypagePostListType } from "./post/types/MypagePostListType";
+export type {
+  PostDeleteDetailResponse,
+  PostDeleteDetailRequestBody,
+  PostDeleteDetailResult,
+} from "./post/types/PostDeleteDetailType";
+export type {
+  GetDetailPostResponse,
+  PostDetailData,
+  PostEditRestriction,
+  ImageType,
+  ImageResponse,
+  userInformation,
+} from "./post/types/PostDetailType";
+export { POST_EDIT_RATE_LIMIT_CODE, POST_EDIT_LIMIT_COUNT } from "./post/types/PostEditLimitType";
+export type { PostEditLimitErrorResult } from "./post/types/PostEditLimitType";
+export type {
+  PostFavoritesWriteResponse,
+  PostFavoritesWriteRequestBody,
+  PostFavoriteResult,
+} from "./post/types/PostFavoritesType";
+export type {
+  SortFilterValue,
+  GetListResponse,
+  ListResult,
+  PostItem,
+  PostSearchResult,
+  PostSearchResponse,
+} from "./post/types/PostItemType";
+export type { GetMetaDataResponse, PostMetaDataItem } from "./post/types/PostMetaDataType";
+export type {
+  PostTranslationData,
+  PostTranslationResponse,
+} from "./post/types/PostTranslationType";
+export type {
+  PostPostsWriteRequestBody,
+  PostPostsWriteResponse,
+  PostWriteRequest,
+} from "./post/types/PostWriteType";
+export type { PutPostEditRequest, PutPostEditRequestBody } from "./post/types/PutPostEditType";
+export type { PutPostStatusRequestBody } from "./post/types/PutPostStatusType";
+export type { GetSearchKeywordResponse, SearchKeywordResult } from "./post/types/SearchKeywordType";
+export type { GetSimilarResponse, SimilarDataItem } from "./post/types/SimilarType";
 
 // 전환 기간 예외: 앱에 남아 있는 webPush 유틸과 auth 도메인 테스트가 axios 인스턴스를 직접 씁니다.
 // 이 인스턴스를 쓰는 코드가 모두 core로 옮겨지면(D3, D13) export를 지웁니다.
