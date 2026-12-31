@@ -120,6 +120,20 @@ export type { PutPostStatusRequestBody } from "./post/types/PutPostStatusType";
 export type { GetSearchKeywordResponse, SearchKeywordResult } from "./post/types/SearchKeywordType";
 export type { GetSimilarResponse, SimilarDataItem } from "./post/types/SimilarType";
 
+export { useGetMyReviews, type MyReviewsData } from "./review/api/useGetMyReviews";
+export { useGetReview } from "./review/api/useGetReview";
+export { useHideReview } from "./review/api/useHideReview";
+export { usePostReview } from "./review/api/usePostReview";
+export type { ReviewEmotionType, ReviewHelpType } from "./review/types/ReviewCommonType";
+export type { ReviewCreateRequest, ReviewIdResponse } from "./review/types/ReviewCreateType";
+export type {
+  ReviewListItem,
+  ReviewListResponse,
+  ReviewListType,
+  ReviewListUser,
+} from "./review/types/ReviewListType";
+export type { ReviewUser, ReviewPost, ReviewDetailResponse } from "./review/types/ReviewDetailType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
