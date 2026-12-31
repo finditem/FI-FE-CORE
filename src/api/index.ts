@@ -120,8 +120,13 @@ export type { PutPostStatusRequestBody } from "./post/types/PutPostStatusType";
 export type { GetSearchKeywordResponse, SearchKeywordResult } from "./post/types/SearchKeywordType";
 export type { GetSimilarResponse, SimilarDataItem } from "./post/types/SimilarType";
 
-// 전환 기간 예외: 앱에 남아 있는 webPush 유틸과 auth 도메인 테스트가 axios 인스턴스를 직접 씁니다.
-// 이 인스턴스를 쓰는 코드가 모두 core로 옮겨지면(D3, D13) export를 지웁니다.
+export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
+export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
+export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
+export { unsubscribeWebPushFromServer } from "./webPush/unsubscribeWebPushFromServer/unsubscribeWebPushFromServer";
+
+// 전환 기간 예외: 앱에 남아 있는 auth 도메인 테스트가 axios 인스턴스를 직접 씁니다.
+// 이 인스턴스를 쓰는 코드가 모두 core로 옮겨지면(D13) export를 지웁니다.
 export { default as authApi } from "./_base/axios/authApi";
 export { default as publicApi } from "./_base/axios/publicApi";
 export { sessionTransport } from "./_base/auth/authSession";
