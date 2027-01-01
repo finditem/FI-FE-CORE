@@ -162,6 +162,29 @@ export type {
   ReportFilterStatus,
 } from "./report/types/ReportType";
 
+export { useGetPostsComments } from "./comment/api/useGetPostsComments";
+export { useGetRepliesPostsComments } from "./comment/api/useGetRepliesPostsComments";
+export { usePostPostsComments } from "./comment/api/usePostPostsComments";
+export { useDeleteComment } from "./comment/api/useDeleteComment";
+export { usePostLikeComment } from "./comment/api/usePostLikeComment";
+export { useDeleteLikeComment } from "./comment/api/useDeleteLikeComment";
+export type { CommentItemType, AuthorResponse, ImageList } from "./comment/types/CommentItemType";
+export type {
+  GetPostsCommentsResponse,
+  GetPostsCommentsData,
+} from "./comment/types/GetPostsComments";
+export type { PostPostsCommentResponse, CommentData } from "./comment/types/PostPostsComment";
+export type {
+  PostCommentLikeResponse,
+  FavoriteResult,
+  ToggleCommentLikeVariables,
+} from "./comment/types/CommentType";
+export type {
+  CommentDeleteResponse,
+  CommentDeleteResult,
+  DeleteCommentVariables,
+} from "./comment/types/CommentDeleteType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
