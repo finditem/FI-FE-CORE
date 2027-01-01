@@ -39,6 +39,62 @@ export { USERS_ME_QUERY_KEY } from "./_base/auth/_constants/USER_QUERY_KEYS";
 export type { GetUsersMeResponse, UsersMeType } from "./user/types/UserMeType";
 export type { UserType } from "./user/types/UserType";
 export type { PreferredLanguage } from "./user/types/PreferredLanguageType";
+export { useGetUserProfileById } from "./user/api/useGetUserProfileById";
+export { useGetUsersMe } from "./user/api/useGetUsersMe";
+export { useGetUsersMeTemperature } from "./user/api/useGetUsersMeTemperature";
+export { usePatchProfile } from "./user/api/usePatchProfile";
+export { useGetUserMeFavorites } from "./user/api/useGetUserMeFavorites";
+export { useGetUserMeFavoritePlaces } from "./user/api/useGetUserMeFavoritePlaces";
+export { useGetUsersMePosts } from "./user/api/useGetUsersMePosts";
+export { usePostVerifyPassword } from "./user/api/usePostVerifyPassword";
+export { usePostChangePassword } from "./user/api/usePostChangePassword";
+export { useGetUserActivity } from "./user/api/useGetUserActivity";
+export { useGetUserComments } from "./user/api/useGetUserComments";
+export { useDeleteAccount } from "./user/api/useDeleteAccount";
+export { usePatchKakaoTerms } from "./user/api/usePatchKakaoTerms";
+export { useGetPreferredLanguage } from "./user/api/useGetPreferredLanguage";
+export { usePatchPreferredLanguage } from "./user/api/usePatchPreferredLanguage";
+export type { UserDataType, UserTabType, UserUpperTabType } from "./user/types/UserDataType";
+export type {
+  GetUserProfileDataResponse,
+  UserProfileIdDataType,
+  UserPostsDataType,
+  UserCommentsDataType,
+  UserProfileItem,
+  UserProfileInfiniteSelectedData,
+} from "./user/types/UserProfileIdDataType";
+export type {
+  MypagePostsResponseType,
+  MypagePostsType,
+} from "./user/types/MypagePostsResponseType";
+export type {
+  MypageActivityResponse,
+  MypageActivityType,
+  ActivityGroupItemType,
+  ActivityEachItemType,
+  ActivityDetailType,
+  ActivityType,
+} from "./user/types/MypageActivityResponse";
+export type {
+  MypageCommentsResponseType,
+  UserMeCommentsType,
+  CommentItem,
+  SimpleSortType,
+} from "./user/types/MypageCommentsResponseType";
+export type { DeleteAccountType, DeleteType } from "./user/types/DeleteAccountType";
+export type {
+  FavoritePlacesResult,
+  FavoritePlacesResponse,
+} from "./user/types/FavoritePlacesResponseType";
+export type {
+  GetUsersMeTemperatureResponse,
+  UsersMeTemperatureType,
+} from "./user/types/UserTemperatureType";
+export type {
+  PreferredLanguageData,
+  PreferredLanguageResponse,
+  PreferredLanguageUpdateRequest,
+} from "./user/types/PreferredLanguageType";
 
 export { usePostInquiry } from "./inquiry/api/usePostInquiry";
 export { useGetUserInquiries } from "./inquiry/api/useGetUserInquiries";
