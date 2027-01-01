@@ -284,6 +284,24 @@ export type {
   SearchLocationPlacesResponse,
 } from "./mapController/types/SearchLocationPlacesType";
 
+export { useChatMessages } from "./chatMessage/api/useChatMessages";
+export { useReadMessage } from "./chatMessage/api/useReadMessage";
+export { useSendImage } from "./chatMessage/api/useSendImage";
+export { usePostMessageTranslation } from "./chatMessage/api/usePostMessageTranslation";
+export { useGetChatTranslationUsage } from "./chatMessage/api/useGetChatTranslationUsage";
+export {
+  addMessageToCache,
+  removeMessageFromCache,
+  replaceMessageInCache,
+} from "./chatMessage/api/chatMessageCache";
+export type { ChatMessage, ChatMessageResponse } from "./chatMessage/types/ChatMessageResponse";
+export type { ChatTranslationUsage } from "./chatMessage/types/ChatTranslationUsage";
+export type {
+  TranslationTargetLanguage,
+  MessageTranslationRequest,
+} from "./chatMessage/types/MessageTranslationRequest";
+export type { MessageTranslationResponse } from "./chatMessage/types/MessageTranslationResponse";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
