@@ -323,6 +323,22 @@ export type {
   FindCompletionResponse,
 } from "./chatRoom/types/ChatRoomResponse";
 
+export { useApiCheckCode } from "./auth/api/useApiCheckCode";
+export { useApiCheckNickname } from "./auth/api/useApiCheckNickname";
+export { useApiFindPw } from "./auth/api/useApiFindPw";
+export { useApiSendEmail } from "./auth/api/useApiSendEmail";
+export { useApiSignUp } from "./auth/api/useApiSignUp";
+export { useApiKakaoLogin } from "./auth/api/useApiKakaoLogin";
+export { useApiAppleLogin } from "./auth/api/useApiAppleLogin";
+export { useApiLogout } from "./auth/api/useApiLogout";
+export { useApiEmailLogin } from "./auth/api/useApiEmailLogin";
+export type { ApiFindPwType } from "./auth/types/ApiFindPwType";
+export type { ApiSignUpType } from "./auth/types/ApiSignUpType";
+export type { AppleLoginResponseType, AppleLoginType } from "./auth/types/AppleLoginResponseType";
+export type { CheckCodeResponseType } from "./auth/types/CheckCodeResponseType";
+export type { KakaoLoginResponseType, KakaoLoginType } from "./auth/types/KakaoLoginResponseType";
+export type { SignUpResponseType } from "./auth/types/SignUpResponseType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
