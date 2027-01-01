@@ -395,6 +395,10 @@ export type { CheckCodeResponseType } from "./auth/types/CheckCodeResponseType";
 export type { KakaoLoginResponseType, KakaoLoginType } from "./auth/types/KakaoLoginResponseType";
 export type { SignUpResponseType } from "./auth/types/SignUpResponseType";
 
+export { useVWorldAddressSearch } from "./vworld/api/useVWorldAddressSearch";
+export type { VWorldAddressItem } from "./vworld/types/VWorldAddressItem";
+export type { PublicDataItem, PublicDataResponse } from "./publicData/types/PublicDataType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
