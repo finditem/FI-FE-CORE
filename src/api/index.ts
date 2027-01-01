@@ -302,6 +302,27 @@ export type {
 } from "./chatMessage/types/MessageTranslationRequest";
 export type { MessageTranslationResponse } from "./chatMessage/types/MessageTranslationResponse";
 
+export { useChatList } from "./chatRoom/api/useChatList";
+export { useChatRoom } from "./chatRoom/api/useChatRoom";
+export { useGetChatRoom } from "./chatRoom/api/useGetChatRoom";
+export { useLeaveChatRoom } from "./chatRoom/api/useLeaveChatRoom";
+export { usePostFindCompletion } from "./chatRoom/api/usePostFindCompletion";
+export { useChatSocket } from "./chatRoom/api/useChatSocket";
+export { sendChatSocketMessage, disconnectChatSocket } from "./chatRoom/api/chatSocket";
+export type {
+  MessageType,
+  ChatRoomPostInfo,
+  ChatRoom,
+  ChatListFilter,
+  ChatListType,
+  WebSocketChatMessage,
+  ChatListUpdateResponse,
+  FindCompletionStatus,
+  FindCompletionInfo,
+  ChatRoomResponse,
+  FindCompletionResponse,
+} from "./chatRoom/types/ChatRoomResponse";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
