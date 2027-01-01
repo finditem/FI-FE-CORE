@@ -134,6 +134,34 @@ export type {
 } from "./review/types/ReviewListType";
 export type { ReviewUser, ReviewPost, ReviewDetailResponse } from "./review/types/ReviewDetailType";
 
+export { useBlock } from "./report/api/useBlock";
+export { useDeleteBlockUser } from "./report/api/useDeleteBlockUser";
+export { useGetBlockUser } from "./report/api/useGetBlockUser";
+export { useGetReportById } from "./report/api/useGetReportById";
+export { useGetUserReports } from "./report/api/useGetUserReports";
+export { useReport } from "./report/api/useReport";
+export type {
+  BlockUserResponse,
+  BlockUserResult,
+  BlockUserItem,
+} from "./report/types/BlockUserResponse";
+export type {
+  GetReportsByIdResponseType,
+  ReportByIdType,
+} from "./report/types/GetReportsByIdResponseType";
+export type {
+  GetReportsResponseType,
+  MypageReportType,
+  ReportItemType,
+} from "./report/types/GetReportsResponseType";
+export type { ReportRequest } from "./report/types/ReportRequest";
+export type {
+  ReportStatus,
+  ReportTargetType,
+  ReportType,
+  ReportFilterStatus,
+} from "./report/types/ReportType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
