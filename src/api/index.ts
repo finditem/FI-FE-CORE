@@ -251,6 +251,39 @@ export type {
   notificationSettingRequest,
 } from "./notification/types/notificationSettingType";
 
+export { useGetMarker, isMarkerFetchDisabledByZoom } from "./mapController/api/useGetMarker";
+export { useRecentFound } from "./mapController/api/useRecentFound";
+export { useMapPostSummary } from "./mapController/api/useMapPostSummary";
+export { useSearchLocation } from "./mapController/api/useSearchLocation";
+export { useSearchLocationPlaces } from "./mapController/api/useSearchLocationPlaces";
+export { usePlaceSummary } from "./mapController/api/usePlaceSummary";
+export { useNearbyPosts } from "./mapController/api/useNearbyPosts";
+export { useNearbyPostMarkers } from "./mapController/api/useNearbyPostMarkers";
+export { usePlaceFavorite } from "./mapController/api/usePlaceFavorite";
+export type { GetMarkerData, GetMarkerResponse } from "./mapController/types/GetMarkerType";
+export type { RecentFoundItem, RecentFoundResponse } from "./mapController/types/RecentFoundType";
+export type {
+  MapPostSummaryPostItem,
+  MapPostSummaryResult,
+  MapPostSummaryResponse,
+} from "./mapController/types/MapPostSummaryType";
+export type { MapView, MapPostFilter } from "./mapController/types/MapQueryType";
+export type {
+  NearbyPostSummary,
+  NearbyPostResult,
+  NearbyPostResponse,
+  NearbyPostFilter,
+} from "./mapController/types/NearbyPostType";
+export type {
+  PlaceType,
+  PlaceOperationStatus,
+  PlaceMarker,
+  PlaceTimeRange,
+  PlaceSummary,
+  SearchLocationPlacesResult,
+  SearchLocationPlacesResponse,
+} from "./mapController/types/SearchLocationPlacesType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
