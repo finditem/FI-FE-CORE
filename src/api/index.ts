@@ -185,6 +185,15 @@ export type {
   DeleteCommentVariables,
 } from "./comment/types/CommentDeleteType";
 
+export { useGetNotices } from "./notice/api/useGetNotices";
+export { useGetNoticeDetail } from "./notice/api/useGetNoticeDetail";
+export { usePostNoticeLike } from "./notice/api/usePostNoticeLike";
+export { useDeleteNoticeLike } from "./notice/api/useDeleteNoticeLike";
+export { useDeleteNotice } from "./notice/api/useDeleteNotice";
+export type { NoticeCategory, NoticeSortType } from "./notice/types/NoticeType";
+export type { GetNoticesResult, GetNoticesResponse, NoticeItem } from "./notice/types/NoticesType";
+export type { NoticeDetail, NoticeDetailResponse } from "./notice/types/NoticeDetailType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
