@@ -194,6 +194,32 @@ export type { NoticeCategory, NoticeSortType } from "./notice/types/NoticeType";
 export type { GetNoticesResult, GetNoticesResponse, NoticeItem } from "./notice/types/NoticesType";
 export type { NoticeDetail, NoticeDetailResponse } from "./notice/types/NoticeDetailType";
 
+export { useGetNoticeComment } from "./noticeComment/api/useGetNoticeComment";
+export { useGetRepliesNoticeComment } from "./noticeComment/api/useGetRepliesNoticeComment";
+export { usePostNoticeComment } from "./noticeComment/api/usePostNoticeComment";
+export { useDeleteNoticeComment } from "./noticeComment/api/useDeleteNoticeComment";
+export { usePostNoticeCommentLike } from "./noticeComment/api/usePostNoticeCommentLike";
+export { useDeleteNoticeCommentLike } from "./noticeComment/api/useDeleteNoticeCommentLike";
+export type {
+  GetNoticeCommentsResponse,
+  GetNoticeCommentsApiData,
+  NoticeCommentItemApiType,
+  GetNoticeCommentsData,
+} from "./noticeComment/types/GetNoticeComments";
+export type {
+  GetRepliesNoticeCommentsResponse,
+  GetRepliesNoticeCommentsApiData,
+  GetRepliesNoticeCommentsData,
+} from "./noticeComment/types/GetRepliesNoticeComments";
+export type {
+  PostNoticeCommentResponse,
+  PostNoticeCommentResponseData,
+} from "./noticeComment/types/PostNoticeComments";
+export type {
+  DeleteNoticeCommentResponse,
+  DeleteNoticeCommentVariables,
+} from "./noticeComment/types/DeleteNoticeCommentType";
+
 export { isWebPushSupported } from "./webPush/isWebPushSupported/isWebPushSupported";
 export { registerWebPushServiceWorker } from "./webPush/registerWebPushServiceWorker/registerWebPushServiceWorker";
 export { syncWebPushSubscription } from "./webPush/syncWebPushSubscription/syncWebPushSubscription";
