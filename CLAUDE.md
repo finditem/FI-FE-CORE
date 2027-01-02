@@ -34,6 +34,7 @@ src/
   store/   로그인 상태 저장소(zustand). 스토어 하나당 폴더 하나
   api/     _base(axios, 인증, 베이스 쿼리 훅), config(configureCore), 도메인별 api/ types/
   next/    서버 전용. 토큰 확인, Route Handler 로직, 서버 프리패치
+  sentry/  Sentry 전송 전에 토큰과 개인정보를 가리는 함수와 설정 값
   mocks/   API 타입을 쓰는 테스트용 fixture
 ```
 
@@ -42,7 +43,8 @@ src/
 
 ## 서랍 경계 (ESLint로 강제)
 
-- import 방향: `utils` ← `react`, `store` ← `api` ← `next`. `mocks`는 `api`의 타입만 쓴다.
+- import 방향: `utils` ← `react`, `store` ← `api` ← `next`. `mocks`는 `api`의 타입만 쓴다. `sentry`는 다른 서랍을 import하지 않고, 다른 서랍도 `sentry`를 import하지 않는다.
+- `sentry` 서랍은 브라우저, 서버, Edge가 함께 쓴다. `@sentry/nextjs`는 타입만 import한다.
 - `next` 서랍은 서버 전용이다. middleware(Edge)나 브라우저가 쓰는 코드는 `next`에 두지 않고 `utils`에 둔다. 서랍 입구가 다시 export하는 모듈을 번들러가 따라 들어가기 때문이다.
 - core 안에서는 상대 경로만 쓴다. `@/*` 별칭, `next-intl`, `next/navigation`, `@/i18n/*`를 import하지 않는다. 문구와 화면 이동은 앱 콜백으로 넘긴다.
 - 환경 변수를 읽지 않는다. `import.meta.env`는 금지이고, 서버 주소 같은 값은 앱이 `configureCore`로 넘긴다. 서버 비밀 값(API 키 등)은 앱의 Route Handler가 인자로 넘긴다.
