@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import pkg from "./package.json" with { type: "json" };
 
 // 서랍(패키지 입구) 목록이다. package.json의 exports와 같은 순서와 이름을 유지한다.
-const drawers = ["utils", "react", "store", "api", "next", "mocks"];
+const drawers = ["utils", "react", "store", "api", "next", "sentry", "mocks"];
 
 // dependencies와 peerDependencies는 번들에 넣지 않고 앱이 설치한 것을 쓰게 한다.
 const externals = [

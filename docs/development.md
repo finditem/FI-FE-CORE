@@ -10,14 +10,15 @@
 
 앱은 아래 경로로만 import합니다. 루트(`@finditem/core`)와 서랍보다 깊은 경로는 막혀 있습니다.
 
-| 경로                   | 내용                                                     | 쓰는 곳              |
-| ---------------------- | -------------------------------------------------------- | -------------------- |
-| `@finditem/core/utils` | 순수 함수(날짜 포맷, 거리 계산, 인증 쿠키 삭제 등)       | 브라우저, 서버, Edge |
-| `@finditem/core/react` | 범용 훅(무한 스크롤, 바깥 클릭 등)                       | 브라우저             |
-| `@finditem/core/store` | 로그인 상태 저장소                                       | 브라우저             |
-| `@finditem/core/api`   | API 공통 틀, 인증 처리, 도메인별 API 훅, `configureCore` | 브라우저, 서버       |
-| `@finditem/core/next`  | 토큰 확인, Route Handler 로직, 서버 프리패치             | 서버 전용            |
-| `@finditem/core/mocks` | 테스트용 fixture                                         | 테스트, Storybook    |
+| 경로                    | 내용                                                     | 쓰는 곳              |
+| ----------------------- | -------------------------------------------------------- | -------------------- |
+| `@finditem/core/utils`  | 순수 함수(날짜 포맷, 거리 계산, 인증 쿠키 삭제 등)       | 브라우저, 서버, Edge |
+| `@finditem/core/react`  | 범용 훅(무한 스크롤, 바깥 클릭 등)                       | 브라우저             |
+| `@finditem/core/store`  | 로그인 상태 저장소                                       | 브라우저             |
+| `@finditem/core/api`    | API 공통 틀, 인증 처리, 도메인별 API 훅, `configureCore` | 브라우저, 서버       |
+| `@finditem/core/next`   | 토큰 확인, Route Handler 로직, 서버 프리패치             | 서버 전용            |
+| `@finditem/core/sentry` | Sentry 전송 전에 토큰과 개인정보를 가리는 함수와 설정    | 브라우저, 서버, Edge |
+| `@finditem/core/mocks`  | 테스트용 fixture                                         | 테스트, Storybook    |
 
 ## 앱에 설치하기
 
@@ -27,12 +28,12 @@ npm i -E @finditem/core
 
 공개 패키지라서 토큰이나 로그인이 필요 없습니다. 아래 라이브러리는 core가 설치하지 않으므로 앱이 직접 설치합니다(peer).
 
-| 라이브러리                         | 필요한 경우              |
-| ---------------------------------- | ------------------------ |
-| `react`, `react-dom`               | 항상                     |
-| `@tanstack/react-query`, `zustand` | 항상                     |
-| `next`                             | `next` 서랍을 쓸 때      |
-| `@sentry/nextjs`                   | Sentry 정리 함수를 쓸 때 |
+| 라이브러리                         | 필요한 경우                    |
+| ---------------------------------- | ------------------------------ |
+| `react`, `react-dom`               | 항상                           |
+| `@tanstack/react-query`, `zustand` | 항상                           |
+| `next`                             | `next` 서랍을 쓸 때            |
+| `@sentry/nextjs`                   | `sentry` 서랍을 쓸 때(11 이상) |
 
 앱 설정에 필요한 것은 다음과 같습니다.
 

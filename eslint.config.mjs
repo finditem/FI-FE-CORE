@@ -2,7 +2,7 @@ import tsParser from "@typescript-eslint/parser";
 import importX from "eslint-plugin-import-x";
 
 // 서랍 경로. 서랍끼리는 아래 표의 방향으로만 import한다.
-// utils <- react, store <- api <- next / mocks는 api 타입만 쓴다.
+// utils <- react, store <- api <- next / mocks는 api 타입만 쓴다. sentry는 다른 서랍과 섞이지 않는다.
 const drawer = (name) => `./src/${name}`;
 
 export default [
@@ -22,32 +22,37 @@ export default [
           zones: [
             {
               target: drawer("utils"),
-              from: ["react", "store", "api", "next", "mocks"].map(drawer),
+              from: ["react", "store", "api", "next", "sentry", "mocks"].map(drawer),
               message: "utils 서랍은 다른 서랍을 import하지 않습니다.",
             },
             {
               target: drawer("react"),
-              from: ["store", "api", "next", "mocks"].map(drawer),
+              from: ["store", "api", "next", "sentry", "mocks"].map(drawer),
               message: "react 서랍은 utils만 import합니다.",
             },
             {
               target: drawer("store"),
-              from: ["react", "api", "next", "mocks"].map(drawer),
+              from: ["react", "api", "next", "sentry", "mocks"].map(drawer),
               message: "store 서랍은 utils만 import합니다.",
             },
             {
               target: drawer("api"),
-              from: ["react", "next", "mocks"].map(drawer),
+              from: ["react", "next", "sentry", "mocks"].map(drawer),
               message: "api 서랍은 store, utils만 import합니다.",
             },
             {
               target: drawer("next"),
-              from: [drawer("mocks")],
-              message: "next 서랍은 mocks를 import하지 않습니다.",
+              from: ["sentry", "mocks"].map(drawer),
+              message: "next 서랍은 sentry, mocks를 import하지 않습니다.",
+            },
+            {
+              target: drawer("sentry"),
+              from: ["utils", "react", "store", "api", "next", "mocks"].map(drawer),
+              message: "sentry 서랍은 다른 서랍을 import하지 않습니다.",
             },
             {
               target: drawer("mocks"),
-              from: ["utils", "react", "store", "next"].map(drawer),
+              from: ["utils", "react", "store", "next", "sentry"].map(drawer),
               message: "mocks 서랍은 api의 타입만 import합니다.",
             },
           ],

@@ -41,6 +41,11 @@
       "import": "./dist/next/index.js",
       "default": "./dist/next/index.js"
     },
+    "./sentry": {
+      "types": "./dist/sentry/index.d.ts",
+      "import": "./dist/sentry/index.js",
+      "default": "./dist/sentry/index.js"
+    },
     "./mocks": {
       "types": "./dist/mocks/index.d.ts",
       "import": "./dist/mocks/index.js",
@@ -65,10 +70,11 @@
     "clsx": "^2.1.1",
     "es-toolkit": "^1.53.2",
     "react-intersection-observer": "^10.0.2",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "xml2js": "^0.6.2"
   },
   "peerDependencies": {
-    "@sentry/nextjs": "*",
+    "@sentry/nextjs": ">=11",
     "@tanstack/react-query": "^5",
     "next": "^15",
     "react": "^19",
@@ -89,12 +95,14 @@
     "@commitlint/cli": "^20.3.1",
     "@commitlint/config-conventional": "^20.3.1",
     "@rolldown/plugin-babel": "0.3.2",
+    "@sentry/nextjs": "^11.30.0",
     "@tanstack/react-query": "^5.107.1",
     "@testing-library/react": "^16.3.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/xml2js": "^0.4.14",
     "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-react": "6.3.0",
     "babel-plugin-react-compiler": "1.0.0",
